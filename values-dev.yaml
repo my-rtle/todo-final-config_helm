@@ -3,4 +3,4 @@ environment: dev
 
 image:
   repository: asia-northeast3-docker.pkg.dev/dahyun-woo-w4-261015-257e/dahyunwoo-repo/todo-gemini-agent-final
-  tag: "final-20223145@sha256:a1c4afd99234eea7afb10be2593c3e61ca6c77158415094128ba17471fa698a8"   # 문제 2 의 AR Digest
+  tag: "e41b159ccc6e5ffc5ec327b708443d2e1dd7e821@sha256:75c640c4561839222c216a78cf29b815c6f7821610cd6ff15183ff7201328a66"   # 문제 5-2 가 AR 에 push 한 이미지 (앱 병합 커밋 SHA@digest)
