@@ -1,0 +1,13 @@
+# prod (네임스페이스 todo-20223145-prod) — charts/todo-app/values.yaml 과의 차이만 적는다
+environment: prod
+
+image:
+  repository: asia-northeast3-docker.pkg.dev/dahyun-woo-w4-261015-257e/dahyunwoo-repo/todo-gemini-agent-final
+  tag: "PENDING-Q2-DIGEST"   # 문제 2 의 AR Digest 로 교체: final-20223145@sha256:...
+
+service:
+  type: LoadBalancer           # prod 만 외부 공개 (HTTP 80)
+
+resources:
+  limits:
+    memory: 512Mi

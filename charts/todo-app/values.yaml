@@ -1,0 +1,57 @@
+# 세 환경 공통 기본값. 환경별 차이는 저장소 루트의 values-<env>.yaml 에만 적는다.
+# image.tag 는 일부러 기본값을 두지 않는다 (values.schema.json 이 필수로 요구, 각 values-<env>.yaml 이 Digest 로 고정).
+
+fullnameOverride: todo-app
+
+# 모든 리소스에 붙는 라벨 student-id 값
+studentId: "20223145"
+
+# 환경 라벨 app.kubernetes.io/environment 값 (values-<env>.yaml 에서 지정)
+environment: ""
+
+image:
+  repository: asia-northeast3-docker.pkg.dev/dahyun-woo-w4-261015-257e/dahyunwoo-repo/todo-gemini-agent-final
+  pullPolicy: IfNotPresent
+
+replicaCount: 1               # SQLite 파일 DB → 파드 1개 (autoscaling.enabled 면 렌더링하지 않음)
+
+autoscaling:
+  enabled: false
+  minReplicas: 1
+  maxReplicas: 3
+  targetCPUUtilizationPercentage: 70
+
+service:
+  type: ClusterIP
+  port: 80
+
+containerPort: 3000
+
+# ConfigMap(templates/configmap.yaml)에 들어가는 앱 설정. 바뀌면 checksum/config 가 바뀌어 Pod 가 재시작된다.
+env:
+  SQLITE_DB_LOCATION: /data/todo.db     # POSTGRES_HOST 가 없으면 SQLite 사용
+  AI_CLASSIFY_ENABLED: "false"          # API 키 없이 일반 todo 앱으로 동작
+
+probe:
+  path: /api/greeting
+
+resources:
+  requests:
+    cpu: 50m
+    memory: 128Mi
+  limits:
+    memory: 256Mi
+
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 10001
+  runAsGroup: 10001
+  fsGroup: 10001
+  seccompProfile:
+    type: RuntimeDefault
+
+securityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop: ["ALL"]

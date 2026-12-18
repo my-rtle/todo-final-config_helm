@@ -1,0 +1,6 @@
+apiVersion: v2
+name: todo-app
+description: todo-final (학번 20223145) — dev · stg · prod 공통 Helm 차트
+type: application
+version: 0.45.0          # 0.<학번 끝 2자리>.0
+appVersion: "final-20223145"   # 참고용. 실제 이미지 태그는 values-<env>.yaml 의 image.tag
